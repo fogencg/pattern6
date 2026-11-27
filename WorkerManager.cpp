@@ -16,39 +16,23 @@
 
 using namespace std;
 
-const vector<int> WORKER_WIDTHS = { 4, 30, 18, 30, 8, 6, 22 };
+const vector<int> WORKER_WIDTHS = { 6, 42, 20, 20, 11, 11, 22 };
 const vector<int> SHIFT_WIDTHS = { 14, 14, 8, 24 };
 
 string fitCell(const string& value, int width) {
-    string result;
-    int chars = 0;
-    size_t i = 0;
+    string result = value;
 
-    while (i < value.size()) {
-        unsigned char c = static_cast<unsigned char>(value[i]);
-
-        int len = 1;
-
-        if ((c & 0xE0) == 0xC0) len = 2;
-        else if ((c & 0xF0) == 0xE0) len = 3;
-        else if ((c & 0xF8) == 0xF0) len = 4;
-
-        if (chars >= width) break;
-
-        result.append(value, i, len);
-        i += len;
-        chars++;
+    if (result.length() > width) {
+        result = result.substr(0, width);
     }
 
-    while (chars < width) {
+    while (result.length() < width) {
         result += ' ';
-        chars++;
     }
 
     return result;
 }
 
-// вывод одной строки таблицы
 void printRow(const vector<string>& cells, const vector<int>& widths) {
     cout << "|";
 
@@ -65,13 +49,10 @@ void printLine(const vector<int>& widths) {
 
     for (size_t i = 0; i < widths.size(); i++) {
         cout << string(widths[i] + 2, '-');
-
-        if (i + 1 < widths.size()) {
-            cout << "+";
-        }
+        cout << "+";
     }
 
-    cout << "+\n";
+    cout << "\n";
 }
 
 WorkerManager::WorkerManager() : nextId(1) {}

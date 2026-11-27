@@ -6,6 +6,7 @@
 #include "DutyDoctor.h"
 #include "LaboratoryAssistant.h"
 #include <iomanip>
+#include <sstream>
 
 using namespace std;
 
@@ -14,10 +15,11 @@ WorkShift::WorkShift(int id, const string& d, double h, const string& k)
 
 void WorkShift::print(ostream& out) const {
     out << left
-        << setw(10) << worker_id << "+"
-        << setw(16) << (" " + date) << "+"
-        << setw(10) << (" " + to_string(hours)) << "+"
-        << " " << kind << "\n";
+        << "| " << setw(14) << worker_id << " "
+        << "| " << setw(14) << date << " "
+        << "| " << setw(8) << hours << " "
+        << "| " << setw(24) << kind << " "
+        << "|\n";
 }
 
 void WorkShift::save(ostream& out) const {
@@ -113,15 +115,22 @@ void MedicalWorker::addHours(double value) {
     ++shifts;
 }
 
+
+
 void MedicalWorker::print(ostream& out) const {
-    out << left
-        << setw(6) << id << "+"
-        << setw(42) << (" " + fio) << "+"
-        << setw(20) << (" " + position) << "+"
-        << setw(20) << (" " + department) << "+"
-        << setw(11) << (" " + to_string(total_hours)) << "+"
-        << setw(11) << (" " + to_string(shifts)) << "+"
-        << " " << extra() << "\n";
+ostringstream hours;
+hours << fixed << setprecision(2) << total_hours;
+
+
+out << left
+<< "|" << " " << setw(6) << id << " "
+<< "|" << " " << setw(42) << fio << " "
+<< "|" << " " << setw(20) << position << " "
+<< "|" << " " << setw(20) << department << " "
+<< "|" << " " << setw(11) << hours.str() << " "
+<< "|" << " " << setw(11) << shifts << " "
+<< "|" << " " << setw(22) << extra() << " "
+<< "|\n";
 }
 
 void MedicalWorker::save(ostream& out) const {
@@ -166,3 +175,18 @@ unique_ptr<MedicalWorker> MedicalWorker::load(istream& in) {
 
     return nullptr;
 }
+
+/*void MedicalWorker::print(ostream& out) const {
+    ostringstream hours;
+    hours << fixed << setprecision(2) << total_hours;
+
+    out << left
+        << "|" << " " << setw(6) << id << " "
+        << "|" << " " << setw(42) << fio << " "
+        << "|" << " " << setw(20) << position << " "
+        << "|" << " " << setw(20) << department << " "
+        << "|" << " " << setw(11) << hours.str() << " "
+        << "|" << " " << setw(11) << shifts << " "
+        << "|" << " " << setw(22) << extra() << " "
+        << "|\n";
+}*/
